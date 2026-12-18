@@ -1,0 +1,22 @@
+{
+  "name": "domain-manager-web",
+  "private": true,
+  "version": "1.2.2",
+  "type": "module",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0",
+    "build": "vite build",
+    "preview": "vite preview --host 0.0.0.0"
+  },
+  "dependencies": {
+    "vue": "3.5.22",
+    "element-plus": "2.11.5",
+    "@element-plus/icons-vue": "2.3.2",
+    "vue-router": "4.5.1"
+  },
+  "devDependencies": {
+    "vite": "6.3.6",
+    "@vitejs/plugin-vue": "5.2.4",
+    "typescript": "5.8.3"
+  }
+}

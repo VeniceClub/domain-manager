@@ -1,0 +1,4 @@
+interface:
+  display_name: "域名管理系统开发"
+  short_description: "Develop and safely maintain the Domain Manager system"
+  default_prompt: "使用 $domain-manager-developer 继续开发域名管理系统，保留已有功能和数据。"

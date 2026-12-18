@@ -1,0 +1,35 @@
+name: Source checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: backend/go.mod
+          cache-dependency-path: backend/go.sum
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Test, vet, and build
+        run: bash scripts/check.sh
+      - name: Validate Compose syntax without production secrets
+        env:
+          ADMIN_PASSWORD: ci-placeholder-not-a-real-password
+          DB_PASSWORD: ci-placeholder-db
+          MYSQL_ROOT_PASSWORD: ci-placeholder-root
+          ENCRYPTION_KEY: AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=
+          ALLOW_REAL_PURCHASE: 'false'
+          DEMO_MODE: 'true'
+        run: docker compose config --quiet

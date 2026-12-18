@@ -1,0 +1,31 @@
+.env
+node_modules/
+dist/
+backups/
+*.log
+backend/domain-api
+
+# Local configuration and secrets
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+*.sql.gz
+*.dump
+*.sqlite*
+# Local dependencies, build and test outputs
+coverage/
+*.test
+*.out
+__pycache__/
+.pytest_cache/
+.build-tools/
+.cache/
+*.zip
+*.bundle
+# Editors and OS
+.DS_Store
+.idea/
+.vscode/
